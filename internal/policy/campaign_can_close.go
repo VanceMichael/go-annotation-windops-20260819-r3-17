@@ -24,10 +24,8 @@ func EvaluateCampaignCanClose(ctx Context) (Result, error) {
 		result.IDs = missing
 		return result, nil
 	}
-	budgetRemaining := ctx.Budget - ctx.Cost
-	budgetFullyConsumed := budgetRemaining <= 0
-	if budgetFullyConsumed {
-		return deny("campaign_cost_unsettled", "campaign has no remaining approved budget"), nil
+	if ctx.Cost > ctx.Budget {
+		return deny("campaign_cost_unsettled", "campaign actual cost exceeds budget without approval"), nil
 	}
 	return allow("campaign can close"), nil
 }
